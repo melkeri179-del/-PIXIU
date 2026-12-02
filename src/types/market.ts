@@ -108,3 +108,48 @@ export interface AblationRow {
   directionalAccuracy: number;
   tradeSharpe: number;
 }
+
+export type InvestmentVerdictType = 'STRONG_BUY' | 'BUY' | 'HOLD' | 'TRIM' | 'AVOID';
+
+export interface CompanyInvestmentVerdict {
+  ticker: string;
+  companyName: string;
+  sector: string;
+  currentPrice: number;
+  verdict: InvestmentVerdictType;
+  convictionScore: number; // 0 to 100
+  riskProfile: 'LOW' | 'MODERATE' | 'HIGH' | 'VERY_HIGH';
+  targetPrice12M: number;
+  stopLossPrice: number;
+  potentialReturnPct: number;
+  maxDrawdownRiskPct: number;
+  executiveThesis: string;
+  pastFundamentals: {
+    revenueGrowthYoY: string;
+    operatingMargin: string;
+    peRatio: string;
+    freeCashFlow: string;
+    debtToEquity: string;
+    roe: string;
+    historicalTrendSummary: string;
+  };
+  currentScenario: {
+    macroRegime: string;
+    intradayMomentum: string;
+    newsSentiment: string;
+    competitiveMoat: string;
+    immediateCatalysts: string[];
+    immediateRisks: string[];
+  };
+  horizonOutlook: {
+    intraday: { signal: 'BULLISH' | 'NEUTRAL' | 'BEARISH'; note: string };
+    tacticalSwing: { signal: 'BULLISH' | 'NEUTRAL' | 'BEARISH'; note: string };
+    longTermStrategic: { signal: 'BULLISH' | 'NEUTRAL' | 'BEARISH'; note: string };
+  };
+  scenarioSimulation: {
+    bullCase: { probabilityPct: number; targetPrice: number; narrative: string };
+    baseCase: { probabilityPct: number; targetPrice: number; narrative: string };
+    bearCase: { probabilityPct: number; targetPrice: number; narrative: string };
+  };
+  actionGuidance: string;
+}

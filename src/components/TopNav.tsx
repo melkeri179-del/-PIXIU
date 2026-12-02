@@ -3,8 +3,8 @@ import { Play, Pause, RotateCcw, Download, Sparkles, Layers, Sliders, BookOpen, 
 import { TickerSymbol } from '../types/market';
 
 interface TopNavProps {
-  activeTab: 'live' | 'ablation' | 'blueprint' | 'code' | 'viva';
-  setActiveTab: (tab: 'live' | 'ablation' | 'blueprint' | 'code' | 'viva') => void;
+  activeTab: 'live' | 'investor' | 'ablation' | 'blueprint' | 'code' | 'viva';
+  setActiveTab: (tab: 'live' | 'investor' | 'ablation' | 'blueprint' | 'code' | 'viva') => void;
   selectedTicker: TickerSymbol;
   setSelectedTicker: (ticker: TickerSymbol) => void;
   isPlaying: boolean;
@@ -49,6 +49,16 @@ export const TopNav: React.FC<TopNavProps> = ({
             }`}
           >
             Terminal & Replay
+          </button>
+          <button
+            onClick={() => setActiveTab('investor')}
+            className={`transition-colors whitespace-nowrap pb-1 ${
+              activeTab === 'investor'
+                ? 'text-white border-b-2 border-indigo-500 font-semibold'
+                : 'hover:text-slate-200'
+            }`}
+          >
+            AI Investment Predictor
           </button>
           <button
             onClick={() => setActiveTab('ablation')}

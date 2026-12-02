@@ -16,6 +16,8 @@ import { AblationStudyView } from './components/AblationStudyView';
 import { BlueprintRoadmapView } from './components/BlueprintRoadmapView';
 import { VivaCoachView } from './components/VivaCoachView';
 import { CodeExplorerModal } from './components/CodeExplorerModal';
+import { CompanyInvestmentPredictorView } from './components/CompanyInvestmentPredictorView';
+import { CompanyVerdictCard } from './components/CompanyVerdictCard';
 import {
   Play,
   Pause,
@@ -33,7 +35,7 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'live' | 'ablation' | 'blueprint' | 'code' | 'viva'>('live');
+  const [activeTab, setActiveTab] = useState<'live' | 'investor' | 'ablation' | 'blueprint' | 'code' | 'viva'>('live');
   const [selectedTicker, setSelectedTicker] = useState<TickerSymbol>('NVDA');
   const [currentBarIndex, setCurrentBarIndex] = useState<number>(14); // Start mid-morning with active indicators
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -271,8 +273,14 @@ export default function App() {
                 />
               </div>
 
-              {/* Right Column: Multimodal Gauge + Live Scorecard + FinBERT Stream */}
+              {/* Right Column: Company Verdict Card + Multimodal Gauge + Live Scorecard + FinBERT Stream */}
               <div className="lg:col-span-4 space-y-6">
+                <CompanyVerdictCard
+                  ticker={selectedTicker}
+                  currentPrice={currentBar.close}
+                  onOpenFullView={() => setActiveTab('investor')}
+                />
+
                 <MultimodalGauge
                   currentBar={currentBar}
                   weights={weights}
@@ -296,6 +304,16 @@ export default function App() {
           </div>
         )}
 
+        {activeTab === 'investor' && (
+          <CompanyInvestmentPredictorView
+            initialTicker={selectedTicker}
+            onNavigateToTerminal={(t) => {
+              setSelectedTicker(t);
+              setActiveTab('live');
+            }}
+          />
+        )}
+
         {activeTab === 'ablation' && <AblationStudyView />}
 
         {activeTab === 'blueprint' && <BlueprintRoadmapView />}
@@ -311,17 +329,17 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-semibold text-slate-300">AlphaFuse ML</span>
             <span>·</span>
-            <span>US Stock Multimodal Live Direction Predictor</span>
+            <span>Real-Time AI Multimodal & Investment Predictor</span>
             <span>·</span>
-            <span className="font-mono">XGBoost · PyTorch LSTM · ProsusAI/finbert</span>
+            <span className="font-mono">XGBoost · PyTorch LSTM · FinBERT · Gemini 4</span>
           </div>
 
           <div className="flex items-center gap-4 text-slate-400">
             <button
-              onClick={() => setActiveTab('blueprint')}
+              onClick={() => setActiveTab('investor')}
               className="hover:text-slate-200 transition-colors"
             >
-              4-Week Blueprint
+              AI Investment Predictor
             </button>
             <button
               onClick={() => setActiveTab('code')}
