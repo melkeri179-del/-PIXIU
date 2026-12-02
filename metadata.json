@@ -1,0 +1,6 @@
+{
+  "name": "AlphaFuse ML - Multimodal US Stock Direction Predictor",
+  "description": "Multimodal intraday direction predictor combining XGBoost, PyTorch LSTM, and FinBERT sentiment with real-time market replay, walk-forward validation, and production code generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
